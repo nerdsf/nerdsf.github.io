@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regolamento | Nerd senza frontiere</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  .site-view {
+    min-height: 100vh;
+    background: #000607;
+    color: #e4ede7;
+    font: 1.0625rem/1.65 "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { width: min(100% - 2.5rem, 52rem); margin-inline: auto; }
+  .site-header { border-bottom: 1px solid rgba(46, 218, 87, .25); }
+  .header-inner {
+    min-height: 5.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    padding-block: .75rem;
+  }
+  .site-logo { display: block; width: auto; height: clamp(2.4rem, 9vw, 3.375rem); }
+  .print-button {
+    border: 0;
+    border-radius: .5rem;
+    padding: .65rem 1rem;
+    background: #2eda57;
+    color: #001a0a;
+    font: 600 .9375rem/1.3 "Space Grotesk", Arial, sans-serif;
+    cursor: pointer;
+  }
+  .print-button:hover { background: #4bfb78; }
+  .site-view :focus-visible { outline: 2px solid #4bfb78; outline-offset: 4px; }
+  .site-view .document { padding-block: clamp(2rem, 7vw, 4rem); }
+  .site-view h1 {
+    margin: 0 0 1.5rem;
+    color: #2eda57;
+    font: 700 clamp(2.25rem, 8vw, 4.25rem)/1.05 "Pixelify Sans", "Courier New", monospace;
+    text-shadow: 0 0 26px rgba(46, 218, 87, .18);
+  }
+  .rules, .rules ul { margin: 0; padding-inline-start: 1.35em; }
+  .rules li + li, .rules ul { margin-top: .65em; }
+  .site-view .rules { color: #c2cfc7; }
+  .site-view li::marker { color: #2eda57; }
+  .site-view .print-brand, .print-output { display: none; }
+
+  .print-brand img {
+    display: block;
+    width: 57mm;
+    height: 23mm;
+    object-fit: cover;
+  }
+  @media screen {
+    .print-output {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+  @media print {
+    @page { size: A4; margin: 35mm 21mm 20mm; }
+    body, .site-view { background: #fff; color: #151515; }
+    .site-view { min-height: 0; font: 11pt/1.5 Arial, sans-serif; }
+    .site-header, .print-output[aria-hidden="true"] { display: none !important; }
+    .site-view .document { width: auto; padding: 0; }
+    .site-view .print-brand { display: block; position: fixed; top: -29mm; }
+    .site-view h1 { margin: 0 0 6mm; color: #151515; font: 700 28pt/1.1 Arial, sans-serif; text-shadow: none; }
+    .site-view .rules, .site-view li::marker { color: #151515; }
+    .paged-ready .site-view { display: none; }
+    .paged-ready .print-output { display: block; }
+  }
+</style>
+<script type="text/plain" id="paged-style">
+  @page {
+    size: A4;
+    margin: 35mm 21mm 20mm;
+    @top-left {
+      content: element(printLogo);
+      vertical-align: middle;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      color: #4a4a4a;
+      font: 9pt Arial, sans-serif;
+    }
+  }
+  .print-brand { position: running(printLogo); }
+  .pagedjs_page { background: #fff; color: #151515; font: 11pt/1.5 Arial, sans-serif; }
+  .pagedjs_page .document { width: auto; }
+  .pagedjs_page h1 { margin: 0 0 6mm; font: 700 28pt/1.1 Arial, sans-serif; break-after: avoid; }
+  .pagedjs_page li { widows: 2; orphans: 2; }
+</script>
+<script>window.PagedConfig = { auto: false };</script>
+<script defer src="assets/vendor/pagedjs/paged.polyfill.min.js"></script>
+</head>
+<body>
+<div class="site-view">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html"><img class="site-logo" src="assets/logo.png" alt="Nerd senza frontiere – Home"></a>
+      <button class="print-button" type="button" hidden>Stampa o salva in PDF</button>
+    </div>
+  </header>
+  <main class="wrap document">
+    <div class="print-brand"><img src="logo.jpeg" alt="Nerd senza frontiere" width="1280" height="853"></div>
+    <h1>Regolamento</h1>
+    <ul class="rules">
+      <li>Siamo aperti a tutte le persone senza discriminazioni di sesso, età, ceto, religione, colore della pelle, posizione politica, disabilità, eccetera, ad eccezione di:
+        <ul>
+          <li>Minori non accompagnati da un adulto responsabile per tutta la permanenza nell'incontro</li>
+          <li>Chiunque utilizzi il gruppo e/o gli incontri per proselitismo religioso, propaganda politica, sponsorizzazione di prodotti e servizi (marketing);</li>
+          <li>Chiunque, su qualunque base (politica, religiosa, ecc.) cerchi di orientare il gruppo verso posizioni discriminatorie in contrasto con le presenti regole, ovvero escludendo esplicitamente o di fatto categorie di persone altrimenti comprese secondo queste regole.</li>
+        </ul>
+      </li>
+      <li>La lingua ufficiale del gruppo è l'italiano, ma parliamo anche inglese e ci impegnamo ad abbattere le barriere linguistiche entro i limiti delle nostre capacità e competenze.</li>
+      <li>La partecipazione al gruppo è e sarà sempre gratuita, in un'ottica di apprendimento condiviso e scambio di competenze e conoscenze; non esiste distinzione tra utenti e membri, tra produttori/fornitori e consumatori: chiunque partecipi si impegna a dare e ricevere nei limiti delle sue possibilità.</li>
+      <li>Rispettiamo la privacy di chi riceve supporto tecnico: chiediamo il consenso per l'accesso a qualunque dispositivo, chiediamo all'utente di inserire password e codici senza condividerli con altri.</li>
+      <li>Ci impegnamo tutti/e ad utilizzare un linguaggio non violento e in linea con i princìpi di non discriminazione di cui sopra.</li>
+      <li>Prendiamo seriamente ogni segnalazione di abuso e ci impegnamo ad affrontarle con un processo aperto, equo, incentrato sulla tutela delle vittime e sulla loro riservatezza.</li>
+    </ul>
+  </main>
+</div>
+<div class="print-output" aria-hidden="true"></div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const printButton = document.querySelector(".print-button");
+    const printOutput = document.querySelector(".print-output");
+    const source = document.querySelector("main");
+    const pagedStyles = document.querySelector("#paged-style").textContent;
+
+    const preview = (async () => {
+      if (!window.PagedPolyfill) return;
+
+      try {
+        await source.querySelector(".print-brand img").decode();
+        await window.PagedPolyfill.preview(source.outerHTML, [{ [location.href]: pagedStyles }], printOutput);
+        printOutput.removeAttribute("aria-hidden");
+        document.body.classList.add("paged-ready");
+      } catch (error) {
+        printOutput.replaceChildren();
+        console.warn("Anteprima Paged.js non disponibile", error);
+      }
+    })();
+
+    printButton.hidden = false;
+    printButton.addEventListener("click", async () => {
+      await preview;
+      window.print();
+    });
+  });
+</script>
+</body>
+</html>
