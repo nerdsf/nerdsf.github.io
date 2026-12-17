@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regolamento | Nerd senza frontiere</title>
+<title>Regolamento — Nerd senza frontiere</title>
+<meta name="description" content="Regolamento di Nerd senza frontiere: inclusione, gratuità, rispetto della privacy e linguaggio non violento.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --green:#2eda57;
@@ -279,6 +282,72 @@
   .social-list a:hover .circle{background:rgba(46,218,87,.12);box-shadow:0 0 18px rgba(46,218,87,.25)}
   .social-list .handle{font-size:11.5px;color:var(--dim);letter-spacing:.2px}
 
+  /* ---------- regolamento ---------- */
+  .rules-page{padding:44px 0 0}
+  .rules-panel{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:rgba(46,218,87,.025);
+    padding:30px 34px;
+  }
+  .rules-panel::before,.rules-panel::after{
+    content:"";
+    position:absolute;
+    width:10px;height:10px;
+    background:transparent;
+    box-shadow:0 0 0 1px var(--green);
+    pointer-events:none;
+  }
+  .rules-panel::before{left:-5px;top:-5px;clip-path:polygon(0 0,100% 0,100% 35%,35% 35%,35% 100%,0 100%)}
+  .rules-panel::after{right:-5px;bottom:-5px;clip-path:polygon(65% 0,100% 0,100% 100%,0 100%,0 65%,65% 65%)}
+  .rules{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .rules > li{
+    position:relative;
+    padding-left:30px;
+    font-size:16px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .rules > li + li{
+    border-top:1px solid var(--line-soft);
+    padding-top:18px;
+  }
+  .rules > li::before{
+    content:"+";
+    position:absolute;
+    left:0;
+    top:-1px;
+    font-family:var(--pixel);
+    font-size:20px;
+    line-height:1.4;
+    color:var(--green-bright);
+  }
+  .rules ul{
+    list-style:none;
+    margin:12px 0 0;
+    padding:0;
+    display:grid;
+    gap:10px;
+  }
+  .rules ul li{
+    position:relative;
+    padding-left:24px;
+    font-size:15px;
+    line-height:1.55;
+    color:var(--muted);
+  }
+  .rules ul li::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:.55em;
+    width:8px;
+    height:8px;
+    background:var(--green);
+    opacity:.85;
+  }
+
   /* ---------- footer ---------- */
   .site-footer{
     margin-top:48px;
@@ -329,6 +398,7 @@
     .panel{grid-template-columns:1fr;gap:18px}
     .panel-item + .panel-item{border-left:0;border-top:1px solid rgba(46,218,87,.22);padding-left:0;padding-top:16px}
     .social{padding:0}
+    .rules-panel{padding:24px 22px}
   }
   @media (max-width:760px){
     .wrap{padding:0 22px}
@@ -338,87 +408,60 @@
     .mission-aside{flex-direction:column;align-items:flex-start;gap:16px}
     .mission-aside .claim{white-space:normal}
     .footer-lockup .fline{display:none}
+    .rules-panel{padding:20px 18px}
+    .rules > li{padding-left:26px;font-size:15px}
+    .rules ul li{padding-left:20px;font-size:14.5px}
   }
 </style>
-<script type="text/plain" id="paged-style">
-  @page {
-    size: A4;
-    margin: 35mm 21mm 20mm;
-    @top-left {
-      content: element(printLogo);
-      vertical-align: middle;
-    }
-    @bottom-right {
-      content: counter(page) " / " counter(pages);
-      color: #4a4a4a;
-      font: 9pt Arial, sans-serif;
-    }
-  }
-  .print-brand { position: running(printLogo); }
-  .pagedjs_page { background: #fff; color: #151515; font: 11pt/1.5 Arial, sans-serif; }
-  .pagedjs_page .document { width: auto; }
-  .pagedjs_page h1 { margin: 0 0 6mm; font: 700 28pt/1.1 Arial, sans-serif; break-after: avoid; }
-  .pagedjs_page li { widows: 2; orphans: 2; }
-</script>
-<script>window.PagedConfig = { auto: false };</script>
-<script defer src="assets/vendor/pagedjs/paged.polyfill.min.js"></script>
 </head>
 <body>
-<div class="site-view">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="index.html"><img class="site-logo" src="assets/logo.png" alt="Nerd senza frontiere – Home"></a>
-      <button class="print-button" type="button" hidden>Stampa o salva in PDF</button>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Nerd senza frontiere — home">
+      <img src="assets/logo.png" alt="Nerd senza frontiere">
+    </a>
+    <nav class="nav" aria-label="Navigazione principale">
+      <a href="index.html#missione">Missione</a>
+      <a href="index.html#obiettivi">Obiettivi</a>
+      <a href="index.html#dove-e-quando">Dove e quando</a>
+      <a href="regolamento.html">Regolamento</a>
+      <a class="btn" href="index.html#contatti">Contattaci</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap rules-page" id="regolamento">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <path d="M8 4.5h13l5 5v20H8v-25Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M21 4.5v5h5M12.5 15h9M12.5 20h9M12.5 25h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Regolamento</h1>
     </div>
-  </header>
-  <main class="wrap document">
-    <div class="print-brand"><img src="logo.jpeg" alt="Nerd senza frontiere" width="1280" height="853"></div>
-    <h1>Regolamento</h1>
-    <ul class="rules">
-      <li>Siamo aperti a tutte le persone senza discriminazioni di sesso, età, ceto, religione, colore della pelle, posizione politica, disabilità, eccetera, ad eccezione di:
-        <ul>
-          <li>Minori non accompagnati da un adulto responsabile per tutta la permanenza nell'incontro</li>
-          <li>Chiunque utilizzi il gruppo e/o gli incontri per proselitismo religioso, propaganda politica, sponsorizzazione di prodotti e servizi (marketing);</li>
-          <li>Chiunque, su qualunque base (politica, religiosa, ecc.) cerchi di orientare il gruppo verso posizioni discriminatorie in contrasto con le presenti regole, ovvero escludendo esplicitamente o di fatto categorie di persone altrimenti comprese secondo queste regole.</li>
-        </ul>
-      </li>
-      <li>La lingua ufficiale del gruppo è l'italiano, ma parliamo anche inglese e ci impegnamo ad abbattere le barriere linguistiche entro i limiti delle nostre capacità e competenze.</li>
-      <li>La partecipazione al gruppo è e sarà sempre gratuita, in un'ottica di apprendimento condiviso e scambio di competenze e conoscenze; non esiste distinzione tra utenti e membri, tra produttori/fornitori e consumatori: chiunque partecipi si impegna a dare e ricevere nei limiti delle sue possibilità.</li>
-      <li>Rispettiamo la privacy di chi riceve supporto tecnico: chiediamo il consenso per l'accesso a qualunque dispositivo, chiediamo all'utente di inserire password e codici senza condividerli con altri.</li>
-      <li>Ci impegnamo tutti/e ad utilizzare un linguaggio non violento e in linea con i princìpi di non discriminazione di cui sopra.</li>
-      <li>Prendiamo seriamente ogni segnalazione di abuso e ci impegnamo ad affrontarle con un processo aperto, equo, incentrato sulla tutela delle vittime e sulla loro riservatezza.</li>
-    </ul>
-  </main>
-</div>
-<div class="print-output" aria-hidden="true"></div>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const printButton = document.querySelector(".print-button");
-    const printOutput = document.querySelector(".print-output");
-    const source = document.querySelector("main");
-    const pagedStyles = document.querySelector("#paged-style").textContent;
 
-    const preview = (async () => {
-      if (!window.PagedPolyfill) return;
+    <div class="rules-panel">
+      <ul class="rules">
+        <li>Siamo aperti a tutte le persone senza discriminazioni di sesso, età, ceto, religione, colore della pelle, posizione politica, disabilità, eccetera, ad eccezione di:
+          <ul>
+            <li>Minori non accompagnati da un adulto responsabile per tutta la permanenza nell'incontro</li>
+            <li>Chiunque utilizzi il gruppo e/o gli incontri per proselitismo religioso, propaganda politica, sponsorizzazione di prodotti e servizi (marketing);</li>
+            <li>Chiunque, su qualunque base (politica, religiosa, ecc.) cerchi di orientare il gruppo verso posizioni discriminatorie in contrasto con le presenti regole, ovvero escludendo esplicitamente o di fatto categorie di persone altrimenti comprese secondo queste regole.</li>
+          </ul>
+        </li>
+        <li>La lingua ufficiale del gruppo è l'italiano, ma parliamo anche inglese e ci impegnamo ad abbattere le barriere linguistiche entro i limiti delle nostre capacità e competenze.</li>
+        <li>La partecipazione al gruppo è e sarà sempre gratuita, in un'ottica di apprendimento condiviso e scambio di competenze e conoscenze; non esiste distinzione tra utenti e membri, tra produttori/fornitori e consumatori: chiunque partecipi si impegna a dare e ricevere nei limiti delle sue possibilità.</li>
+        <li>Rispettiamo la privacy di chi riceve supporto tecnico: chiediamo il consenso per l'accesso a qualunque dispositivo, chiediamo all'utente di inserire password e codici senza condividerli con altri.</li>
+        <li>Ci impegnamo tutti/e ad utilizzare un linguaggio non violento e in linea con i princìpi di non discriminazione di cui sopra.</li>
+        <li>Prendiamo seriamente ogni segnalazione di abuso e ci impegnamo ad affrontarle con un processo aperto, equo, incentrato sulla tutela delle vittime e sulla loro riservatezza.</li>
+      </ul>
+    </div>
+  </section>
 
-      try {
-        await source.querySelector(".print-brand img").decode();
-        await window.PagedPolyfill.preview(source.outerHTML, [{ [location.href]: pagedStyles }], printOutput);
-        printOutput.removeAttribute("aria-hidden");
-        document.body.classList.add("paged-ready");
-      } catch (error) {
-        printOutput.replaceChildren();
-        console.warn("Anteprima Paged.js non disponibile", error);
-      }
-    })();
+</main>
 
-    printButton.hidden = false;
-    printButton.addEventListener("click", async () => {
-      await preview;
-      window.print();
-    });
-  });
-</script>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-lockup">
@@ -429,5 +472,6 @@
     <p>Persone, idee e tecnologia per un mondo più inclusivo. Vieni a far parte della nostra comunità!</p>
   </div>
 </footer>
+
 </body>
 </html>
