@@ -412,7 +412,57 @@
     .rules > li{padding-left:26px;font-size:15px}
     .rules ul li{padding-left:20px;font-size:14.5px}
   }
+  .print-brand, .print-output{display:none}
+  .print-button{cursor:pointer}
+  .print-button[hidden]{display:none}
+  .print-brand img{width:57mm;height:23mm;object-fit:cover}
+  .print-output, html.printing main{
+    background:white;
+    color:#151515;
+    font:11pt/1.5 Arial,sans-serif;
+  }
+  :is(.print-output, html.printing main) h1{font:700 28pt/1.1 Arial,sans-serif;margin:0 0 6mm}
+  :is(.print-output, html.printing main) .rules,
+  :is(.print-output, html.printing main) .rules ul{display:block;list-style:revert;padding-inline-start:1.35em}
+  :is(.print-output, html.printing main) .rules li{
+    border:0;padding:0;color:inherit;font:inherit;widows:2;orphans:2;
+  }
+  :is(.print-output, html.printing main) .rules li::before{content:none}
+  :is(.print-output, html.printing main) .rules li + li,
+  :is(.print-output, html.printing main) .rules ul{margin-top:.65em}
+  @media screen{
+    .print-output{display:block;position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none}
+  }
+  @media print{
+    @page{size:A4;margin:13mm 21mm 20mm}
+    body{background:white;color:#151515}
+    .site-header,.site-footer,.print-button,.print-output[aria-hidden="true"]{display:none!important}
+    html.printing .rules-page{max-width:none;padding:0}
+    html.printing .section-head{display:block;margin:0}
+    html.printing .section-head .icon{display:none}
+    html.printing .rules-panel{padding:0;border:0;background:none}
+    html.printing .rules-panel::before,html.printing .rules-panel::after{content:none}
+    html.printing main .print-brand{display:block;margin-bottom:6mm}
+    .paged-ready main{display:none}
+    .paged-ready .print-output,.pagedjs_margin .print-brand{display:block}
+  }
 </style>
+<script type="text/plain" id="paged-style">
+  @page {
+    size: A4;
+    margin: 35mm 21mm 20mm;
+    @top-left {
+      content: element(printLogo);
+      vertical-align: middle;
+    }
+  }
+  .print-brand { position: running(printLogo); }
+  .pagedjs_margin .print-brand { display: block; }
+  .pagedjs_page { background: white; }
+  .pagedjs_page h1 { break-after: avoid; }
+</script>
+<script>window.PagedConfig = { auto: false };</script>
+<script defer src="assets/vendor/pagedjs/paged.polyfill.min.js"></script>
 </head>
 <body>
 
@@ -434,6 +484,7 @@
 <main>
 
   <section class="wrap rules-page" id="regolamento">
+    <div class="print-brand"><img src="logo.jpeg" alt="Nerd senza frontiere" width="1280" height="853"></div>
     <div class="section-head">
       <svg class="icon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
         <path d="M8 4.5h13l5 5v20H8v-25Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
@@ -458,6 +509,7 @@
         <li>Prendiamo seriamente ogni segnalazione di abuso e ci impegnamo ad affrontarle con un processo aperto, equo, incentrato sulla tutela delle vittime e sulla loro riservatezza.</li>
       </ul>
     </div>
+    <button class="btn print-button" type="button" hidden>Stampa o salva in PDF</button>
   </section>
 
 </main>
@@ -473,5 +525,39 @@
   </div>
 </footer>
 
+<div class="print-output" aria-hidden="true"></div>
+<script>
+  window.addEventListener("beforeprint", () => document.documentElement.classList.add("printing"));
+  window.addEventListener("afterprint", () => document.documentElement.classList.remove("printing"));
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const printButton = document.querySelector(".print-button");
+    const printOutput = document.querySelector(".print-output");
+    const logo = document.querySelector(".print-brand");
+    const title = document.querySelector("main h1");
+    const rules = document.querySelector(".rules");
+    const pagedStyles = document.querySelector("#paged-style").textContent;
+
+    const preview = (async () => {
+      if (!window.PagedPolyfill) return;
+      try {
+        await logo.querySelector("img").decode();
+        const content = logo.outerHTML + title.outerHTML + rules.outerHTML;
+        await window.PagedPolyfill.preview(content, [{ [location.href]: pagedStyles }], printOutput);
+        printOutput.removeAttribute("aria-hidden");
+        document.body.classList.add("paged-ready");
+      } catch (error) {
+        printOutput.replaceChildren();
+        console.warn("Anteprima Paged.js non disponibile", error);
+      }
+    })();
+
+    printButton.hidden = false;
+    printButton.addEventListener("click", async () => {
+      await preview;
+      window.print();
+    });
+  });
+</script>
 </body>
 </html>
